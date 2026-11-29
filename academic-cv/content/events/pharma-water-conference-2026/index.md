@@ -27,7 +27,7 @@ image:
 
 ## Presentation: Photocatalysis for Quaternary Water Treatment
 
-{{< gallery-pro title="Presentation at From Prescription to Protection Conference" images="Catalin-scaled-400x600.jpg, baner-scaled-400x600.jpg, conferens-scaled-899x600.jpg,event-scaled-899x600.jpg " >}}
+{{< gallery-pro title="Presentation at From Prescription to Protection Conference" images="Catalin-scaled-400x600.jpg, baner-scaled-400x600.jpg, conferens-scaled-899x600.jpg, event-scaled-899x600.jpg, featured.jpg, photo_5217532383379268927_y.jpg, photo_5217532383379268928_y.jpg, photo_5217532383379268929_y.jpg, photo_5217532383379268930_y.jpg, photo_5217532383379268932_y.jpg, photo_5217532383379268933_y.jpg" >}}
 
 The presentation focused on **photocatalysis for quaternary water treatment**, using nanostructured semiconductor materials to remove pharmaceutical residues from water.
 
