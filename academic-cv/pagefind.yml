@@ -1,0 +1,15 @@
+site: public
+dest: public/pagefind
+max_fragments: 2000
+root-selector: html
+exclude:
+  - "*/404.html"
+  - "*/sitemap.xml"
+  - "*/index.xml"
+  - "*/backlinks.json"
+  - "*/robots.txt"
+  - "*/_headers"
+  - "*/_redirects"
+  - "*/google*.html"
+include:
+  - "**/*.html"

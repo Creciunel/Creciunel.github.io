@@ -48,13 +48,22 @@ The site is served at `http://localhost:1313`.
 ```bash
 cd academic-cv/
 hugo --gc --minify
-pnpm run pagefind   # build the search index from public/
+pnpm run pagefind   # builds the Pagefind search index from public/
 
 # or just:
 pnpm run build      # = hugo --minify && pnpm run pagefind
 ```
 
 The generated static site is written to `public/`.
+
+#### Search configuration (Pagefind)
+
+- `pagefind.yml` — Pagefind CLI configuration (`site`, `root-selector`, `exclude`, `max_fragments`)
+- `scripts/add-pagefind-body.js` — adds `data-pagefind-body` to every HTML page so Pagefind indexes the full site (runs automatically via `pnpm run prepare-pagefind`)
+- `pnpm run prepare-pagefind` — runs the body-tag fix script
+- `pnpm run pagefind` — runs `prepare-pagefind` then builds the search index
+
+Pagefind indexes pages that have the `data-pagefind-body` attribute. Without it, only a subset of pages (those where the theme already adds the attribute) are searchable.
 
 ### 4. Deploy
 

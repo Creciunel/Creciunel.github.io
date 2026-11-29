@@ -66,10 +66,10 @@ sections:
     design:
       columns: '1'
 
-  - block: resume-awards
-    content:
-      title: Awards
-      username: me
+  # - block: resume-awards
+  #   content:
+  #     title: Awards
+  #     username: me
 
   - block: markdown
     content:
@@ -140,9 +140,9 @@ sections:
       title: Languages
       username: me
 
-  - block: resume-skills
-    content:
-      title: Skills & Hobbies
-      username: me
+  # - block: resume-skills
+  #   content:
+  #     title: Skills & Hobbies
+  #     username: me
 
 ---

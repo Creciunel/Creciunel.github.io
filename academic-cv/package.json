@@ -7,11 +7,12 @@
   "scripts": {
     "dev": "hugo server --disableFastRender",
     "build": "hugo --minify && pnpm run pagefind",
-    "pagefind": "pagefind --site public"
+    "prepare-pagefind": "node scripts/add-pagefind-body.js",
+    "pagefind": "pnpm run prepare-pagefind && pagefind --site public"
   },
   "dependencies": {
     "autoprefixer": "^10.5.2",
-    "pagefind": "^1.4.0",
+    "pagefind": "^1.6.0",
     "postcss": "^8.5.16",
     "preact": "^10.27.2"
   },
