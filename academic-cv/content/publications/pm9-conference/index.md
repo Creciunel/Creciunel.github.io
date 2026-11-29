@@ -50,5 +50,3 @@ Photoluminescence (PL) spectra recorded at room temperature demonstrated signifi
 2. PVP/ZnO: thermal treatment exhibited a redistribution of recombination centers, enhancing the visible green defect band centered around 2.4 eV.
 
 These results confirm that polymer matrix interaction and post-spinning thermal treatment strongly govern the luminescent properties of encapsulated ZnO nanostructures.
-
-Figure 1. SEM and PL spectra (300 K) (a,b) of PVA/ZnO and (c,d) PVP/ZnO as-spun and after TT (100 °C, 1 h).
