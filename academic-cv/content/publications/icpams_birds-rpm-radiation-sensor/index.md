@@ -1,6 +1,6 @@
 ---
 title: "Design and characterization of thin-film sensor and RADFET modules for radiation monitoring on the BIRDSRPM satellite"
-summary: "Development and orbital deployment parameters of the Sensor and RADFET payloads designed for cosmic radiation monitoring on the BIRDS-RPM satellite platform."
+summary: "BIRDS-RPM radiation payloads: Sensor and RADFET modules for cosmic radiation monitoring and total-dose measurement."
 # 16 november 2025
 date: 2025-11-16T09:00:00+02:00
 
@@ -11,7 +11,7 @@ authors:
   - "A. Birnaz"
   - "A. Martiniuc"
   - "V. Melnic"
-  - "admin" # 'admin' te mapează automat pe tine (C. Creciunel) ca autor principal pe site
+  - "me"
   - "I. Negut"
 
 publication: "The 17th International Conference on Plasma Physics and Applications (ICPAMS17)"

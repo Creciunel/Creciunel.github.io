@@ -1,7 +1,7 @@
 ---
 title: "BrAIn Final Event 2026 in Stuttgart – AI for SMEs, Policy Insights & Startup Innovation"
 date: 2026-04-23T18:00:00+02:00
-summary: "Insights from the BrAIn Project Final Event in Stuttgart, covering AI applications in healthcare, manufacturing, and agri-food, alongside startup pitching and European policy discussions."
+summary: "Insights from the BrAIn Final Event in Stuttgart: AI for SMEs, policy insights and startup innovation."
 draft: false
 
 authors:
@@ -39,12 +39,12 @@ links:
   - icon: file-pdf
     icon_pack: fas
     name: Morning Session Agenda (PDF)
-    url: 1_Agenda_PA8_Boosting_SME_Competitiveness_&_Innovation_23_04_26.pdf
+    url: agenda-pa8-sme-innovation.pdf
 
   - icon: file-pdf
     icon_pack: fas
     name: BrAIn Final Event Agenda (PDF)
-    url: 2. Agenda BrAIn Final event - 23.04.26.pdf
+    url: brain-final-event-agenda.pdf
 
 ---
 

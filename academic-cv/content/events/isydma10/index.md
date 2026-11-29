@@ -81,12 +81,10 @@ The presentations were highly collaborative, balancing complex materials physics
 ### Video Presentation
 Watch the complete video presentation of our paper below, detailing the electrospinning process and the resulting structural outcomes:
 
-<div style="text-align: center; background: #000; max-width: 450px; margin: 0 auto; border-radius: 8px; overflow: hidden;">
-  <video style="width: 100%; max-height: 70vh; object-fit: contain; display: block;" controls poster="featured.jpg">
-    <source src="Poster_presentation.mp4" type="video/mp4">
-    Your browser does not support the video tag.
-  </video>
-</div>
+<video controls poster="featured.jpg">
+  <source src="Poster_presentation.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
 
 ---
 

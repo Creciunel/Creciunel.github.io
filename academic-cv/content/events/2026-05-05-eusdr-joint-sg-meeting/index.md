@@ -37,10 +37,10 @@ links:
 - icon: pdf
   icon_pack: fas
   name: Agenda
-  url: "Invitation_Agenda_joint_PA4_PA7 SG meeting_Final with links_update.pdf"
+  url: "invitation-agenda-pa4-pa7.pdf"
 - icon: file-powerpoint
   name: Presentation
-  url: "DYC,_Joint_Steering_Group_Meeting_PA4_&_PA7_5_May.pdf"
+  url: "joint-steering-group-meeting-pa4-pa7.pdf"
 - icon: users
   name: SG Members
   url: "https://danube-region.eu/contact-us/steering-group-members/"

@@ -33,7 +33,7 @@ publication_short: In *IEEE*
 abstract: Many laboratory instruments, such as the Keithley 2400 SourceMeter, still rely on the aging GPIB interface for communication. Traditional GPIB-to-USB converters are expensive and often require proprietary software for operation. This paper presents a cost-effective and user-friendly alternative based on an MCU-based solution (ATmega328P) with AR488 firmware, enabling communication between the Keithley 2400 and a PC via USB. A Python-based interface (using Streamlit, Pandas, NumPy, and Cryptography libraries) provides a web-accessible platform for controlling and monitoring the device over a local network via Wi-Fi or Ethernet. This approach not only facilitates remote access but also allows real-time data acquisition of voltage and current, while enabling full control over the Keithley instrument, which functions as both a power source and a precision multimeter. The proposed solution significantly …
 
 # Summary. An optional shortened abstract.
-summary: This paper presents a cost-effective and user-friendly alternative to traditional GPIB-to-USB converters for controlling laboratory instruments like the Keithley 2400 SourceMeter. By utilizing an ATmega328P microcontroller with AR488 firmware, we enable communication between the device and a PC via USB. A Python-based interface provides a web-accessible platform for remote control and real-time data acquisition over a local network.
+summary: "A cost-effective GPIB-to-USB alternative for Keithley 2400 SourceMeters, enabling remote control and real-time data acquisition over a local network."
 
 tags:
   - ioT

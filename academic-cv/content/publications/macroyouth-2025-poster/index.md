@@ -65,8 +65,4 @@ Our work on **$Fe_3O_4$ aeromaterial** demonstrated:
 
 These functional porous structures show great potential for sustainable energy and environmental applications.
 
-<div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center;">
-  <div style="flex: 1; min-width: 300px;">
-    {{< figure src="ICMPP - Macroy2025_thumb.png" title="Certificate Ceremony" >}}
-  </div>
-</div>
+{{< figure src="macroy2025-thumb.png" title="Certificate Ceremony" >}}}

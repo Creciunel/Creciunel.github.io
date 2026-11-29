@@ -20,8 +20,7 @@ tags:
   - UTM
 
 # LEAGĂ ACEASTĂ LUCRARE DE PROIECTUL SATELLITULUI
-projects:
-  - utm-satellite-mission
+
 
 links:
   - icon: pdf

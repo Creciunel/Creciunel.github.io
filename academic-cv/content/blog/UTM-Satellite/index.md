@@ -1,7 +1,7 @@
 ---
 title: "AI-Based Radiation Sensor Developed for UTM Satellite Mission"
 date: 2025-06-16T11:09:00+03:00
-summary: "Contributing to UTM’s satellite mission with a custom AI-powered cosmic radiation sensor based on FPGA technology and nanosensors under the BIRDS-RPM project."
+summary: "AI-powered cosmic radiation sensor for UTM's BIRDS-RPM satellite mission, based on FPGA and nanosensor tech."
 description: "Contributing to UTM’s satellite mission with a custom AI-powered cosmic radiation sensor based on FPGA technology and nanosensors under BIRDS-RPM project."
 draft: false
 
@@ -63,9 +63,7 @@ The goal is to demonstrate the use of:
 
 ## Project Context
 
-<div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;">
-  {{< figure src="Satellite_System_Overview.png" title="Satellite System Overview" >}}
-</div>
+{{< figure src="Satellite_System_Overview.png" title="Satellite System Overview" >}}}
 
 This mission is part of **J-CUBE**, coordinated by **LaSEINE (Japan)** and hosted at Kyutech, with the following objectives:
 

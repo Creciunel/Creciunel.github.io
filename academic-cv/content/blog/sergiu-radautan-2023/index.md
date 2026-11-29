@@ -1,7 +1,7 @@
 ---
 title: "🏆 DevHealth & ESP32 Controller Win Multiple Awards at 'Sergiu Rădăuțan' 2023"
 date: 2023-05-10T10:00:00+03:00
-summary: "Double success at the International Student Contest: 2nd Place for DevHealth Patient Monitor and multiple Special Prizes from AROBS, Mechatronics Innovation Center, and MobileSoft."
+summary: "2nd Place for DevHealth Patient Monitor plus multiple Special Prizes at the International Student Contest."
 draft: false
 
 # Autori

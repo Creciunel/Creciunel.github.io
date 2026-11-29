@@ -36,8 +36,7 @@ hugoblox:
 
 featured: false
 
-projects:
-  - advanced-electrochemical-characterization
+
 
 links:
   - icon: pdf
