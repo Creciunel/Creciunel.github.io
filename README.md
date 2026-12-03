@@ -97,7 +97,6 @@ Pagefind indexes pages that have the `data-pagefind-body` attribute. Without it,
 │   ├── blog/           # news posts (one folder per post, index.md inside)
 │   ├── publications/   # papers (index.md + cite.bib + featured image)
 │   ├── events/         # talks / conferences
-│   ├── courses/        # guides, e.g. embedded-guide with the AWG page
 │   ├── projects/
 │   └── slides/
 ├── layouts/shortcodes/ # custom shortcodes (documented below)
