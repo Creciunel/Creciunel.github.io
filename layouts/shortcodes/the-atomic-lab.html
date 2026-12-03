@@ -26,6 +26,10 @@
     const canvas = document.getElementById('atomic-canvas-' + id);
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = 800 * dpr;
+    canvas.height = 500 * dpr;
+    ctx.scale(dpr, dpr);
     const atomCountDisplay = document.getElementById('atom-count-' + id);
     const tempSlider = document.getElementById('temp-slider-' + id);
     const tempValue = document.getElementById('temp-value-' + id);
@@ -60,7 +64,6 @@
             this.bonds = [];
         }
 
-        // FIX: Am corectat numele metodei din uupdate în update
         update() {
             this.bonds.forEach(partner => {
                 const dx = partner.x - this.x;
@@ -86,7 +89,6 @@
             if (this.x + this.radius > canvas.width || this.x - this.radius < 0) this.vx *= -1;
             if (this.y + this.radius > canvas.height || this.y - this.radius < 0) this.vy *= -1;
             
-            // Frecare variabilă: mai mică la temperaturi mari pentru fluiditate
             const damping = Math.min(0.99, 0.96 + (tempMultiplier * 0.01));
             this.vx *= damping;
             this.vy *= damping;
@@ -127,16 +129,13 @@
                 const minDistance = a1.radius + a2.radius;
                 const isBonded = a1.bonds.includes(a2);
 
-                // --- LOGICA DE DISOCIERE DIFERENȚIATĂ ---
                 if (isBonded) {
                     let shouldBreak = false;
                     
-                    // Apa (H2O) se rupe mult mai repede în simularea noastră (ex: peste 300°C)
                     if ((a1.type === 'H' || a2.type === 'H') && currentCelsius > 300) {
                         shouldBreak = true;
                     }
                     
-                    // ZnO se rupe doar la temperaturi extreme
                     if ((a1.type === 'Zn' || a2.type === 'Zn') && currentCelsius > 1800) {
                         shouldBreak = true;
                     }
@@ -146,7 +145,6 @@
                         a2.bonds = a2.bonds.filter(b => b !== a1);
                         a1.color = a1.baseColor;
                         a2.color = a2.baseColor;
-                        // Impuls de respingere (explozie termică)
                         const force = currentCelsius / 500; 
                         a1.vx -= (dx / distance) * force;
                         a1.vy -= (dy / distance) * force;
@@ -154,9 +152,7 @@
                     }
                 }
 
-                // --- LOGICA DE FORMARE ---
                 if (!isBonded) {
-                    // Apa se formează DOAR la temperaturi mici
                     if (currentCelsius < 100 && distance < minDistance + 12) {
                         if ((a1.type === 'O' && a2.type === 'H' && a1.bonds.length < 2 && a2.bonds.length < 1) ||
                             (a1.type === 'H' && a2.type === 'O' && a1.bonds.length < 1 && a2.bonds.length < 2)) {
@@ -165,13 +161,12 @@
                             a1.color = "#38bdf8"; a2.color = "#38bdf8";
                         }
                     }
-                    // ZnO se formează DOAR în fereastra de oxidare (400°C - 1800°C)
                     if (currentCelsius > 400 && currentCelsius < 1800 && distance < minDistance + 12) {
                         if ((a1.type === 'Zn' && a2.type === 'O' && a1.bonds.length < 1 && a2.bonds.length < 2) ||
                             (a1.type === 'O' && a2.type === 'Zn' && a1.bonds.length < 2 && a2.bonds.length < 1)) {
                             a1.bonds.push(a2);
                             a2.bonds.push(a1);
-                            a1.color = "#e2e8f0"; a2.color = "#e2e8f0";
+                            a1.color = "#334155"; a2.color = "#334155";
                         }
                     }
                 }
@@ -213,19 +208,38 @@
 
     tempSlider.addEventListener('input', (e) => {
         const val = parseFloat(e.target.value);
-        // Puterea 1.6 oferă o senzație de viteză mult mai bună la 600-1000 grade
         tempMultiplier = Math.pow(val, 1.6); 
         updateTempDisplay(val);
     });
 
+    let animationFrame = 0;
+    let ticking = false;
+
     function animate() {
+        ticking = true;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        handleCollisions();
-        atoms.forEach(atom => { atom.update(); atom.draw(); });
-        requestAnimationFrame(animate);
+        if (atoms.length > 0) {
+            handleCollisions();
+            atoms.forEach(atom => { atom.update(); atom.draw(); });
+            animationFrame = requestAnimationFrame(animate);
+        } else {
+            ticking = false;
+        }
     }
-    
+
+    const container = document.getElementById('atomic-lab-container-' + id);
+    const observer = new IntersectionObserver((entries) => {
+        const visible = entries[0].isIntersecting;
+        if (visible && atoms.length > 0 && !ticking) animate();
+        if (!visible) cancelAnimationFrame(animationFrame);
+    }, { threshold: 0 });
+    observer.observe(container);
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) cancelAnimationFrame(animationFrame);
+        else if (atoms.length > 0 && !ticking) animate();
+    });
+
     updateTempDisplay(1);
-    animate();
 })();
 </script>

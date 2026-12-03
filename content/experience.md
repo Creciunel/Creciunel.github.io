@@ -20,6 +20,7 @@ sections:
       is_education_first: false
       
   - block: markdown
+    id: section-memberships
     content:
       title: 'Memberships & Volunteering'
       text: |
@@ -59,6 +60,7 @@ sections:
       columns: '1'
 
   - block: markdown
+    id: section-github
     content:
       title: '💻 GitHub Ecosystem'
       subtitle: 'Personal & Research Organization'
@@ -72,6 +74,7 @@ sections:
   #     username: me
 
   - block: markdown
+    id: section-certifications
     content:
       title: 'Certifications'
       text: |

@@ -61,6 +61,7 @@ links:
 # To use, add an image named `featured.jpg/png` to your page's folder.
 image:
   caption: 'Image credit: [**Unsplash**](https://unsplash.com/photos/pLCdAaMFLTE)'
+  alt_text: "Smart platform for managing medical inventory"
   focal_point: ''
   preview_only: false
 

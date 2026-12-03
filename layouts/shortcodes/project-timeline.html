@@ -122,6 +122,19 @@
 
   @media screen and (max-width: 768px) {
     .tl-breakout { overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 6px; }
+    .tl-breakout::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 60px;
+      background: linear-gradient(to right, transparent, var(--hb-color-background, #ffffff));
+      pointer-events: none;
+      opacity: 0.7;
+      z-index: 10;
+    }
+    .dark .tl-breakout::after { background: linear-gradient(to right, transparent, var(--color-background, #0f172a)); }
     .tl-nav { min-width: 720px; margin-bottom: 30px; }
     .tl-nav-item { scroll-snap-align: center; }
   }

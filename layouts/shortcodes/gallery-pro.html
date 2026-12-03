@@ -1,25 +1,57 @@
+{{/* gallery-pro: responsive photo gallery with Fancybox v5 lightbox.
+     Fancybox CSS/JS are loaded once site-wide via
+     layouts/_partials/hooks/head-end/fancybox.html; this shortcode emits
+     only the gallery markup and a single init script per page.
+     Parameters:
+       title   - caption bar label (default "Technical Documentation Assets")
+       images  - comma-separated image paths relative to the current page bundle.
+                 Each entry supports "path" or "path|alt text".*/}}
+{{ $page := .Page }}
+{{ $ordinal := .Ordinal }}
+{{ $title := .Get "title" | default "Technical Documentation Assets" }}
+{{ $imagesRaw := .Get "images" | default "" }}
+
 <div class="gallery-pro-wrapper my-12">
     <div class="flex items-center justify-between mb-4 px-1 border-b border-slate-200 dark:border-slate-800 pb-2">
-        <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">
-             {{ .Get "title" | default "Technical Documentation Assets" }}
-        </span>
-        </div>
+        <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">{{ $title }}</span>
+    </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="gallery-{{ .Ordinal }}">
-        {{ $images := .Get "images" | default "" }}
-        {{ if $images }}
-            {{ range (split $images ",") }}
-                {{ $img := trim . " " }}
-                <a data-fancybox="gallery-{{ $.Ordinal }}" href="{{ $img }}" class="group relative block overflow-hidden rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-sm">
-                    <img src="{{ $img }}" alt="Technical Visual" class="w-full h-auto block transition-all duration-300 group-hover:brightness-110">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="gallery-{{ $ordinal }}">
+        {{ if $imagesRaw }}
+            {{ range (split $imagesRaw ",") }}
+                {{ $entry := trim . " " }}
+                {{ $parts := split $entry "|" }}
+                {{ $imgUrl := trim (index $parts 0) " " }}
+                {{ $imgAlt := "" }}
+                {{ if gt (len $parts) 1 }}{{ $imgAlt = trim (index $parts 1) " " }}{{ end }}
+                {{ if not $imgAlt }}
+                    {{ $base := index (last 1 (split $imgUrl "/")) 0 }}
+                    {{ $name := index (findRE "^[^.]*" $base) 0 }}
+                    {{ $name = strings.Replace $name "_" " " -1 }}
+                    {{ $name = strings.Replace $name "-" " " -1 }}
+                    {{ $imgAlt = strings.Title (strings.TrimSpace $name) }}
+                {{ end }}
+                {{ $imgRes := $page.Resources.GetMatch $imgUrl }}
+                <a data-fancybox="gallery-{{ $ordinal }}" href="{{ if $imgRes }}{{ $imgRes.RelPermalink }}{{ else }}{{ $imgUrl | relURL }}{{ end }}" class="group relative block overflow-hidden rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-sm">
+                    {{ if $imgRes }}
+                        {{ $imgW := 640 }}
+                        {{ $imgH := 480 }}
+                        {{ if reflect.IsImageResourceProcessable $imgRes }}
+                            {{ $imgW = $imgRes.Width }}
+                            {{ $imgH = $imgRes.Height }}
+                        {{ end }}
+                        <img src="{{ $imgRes.RelPermalink }}" width="{{ $imgW }}" height="{{ $imgH }}" alt="{{ $imgAlt }}" class="w-full h-auto block transition-all duration-300 group-hover:brightness-110" loading="lazy">
+                    {{ else }}
+                        <img src="{{ $imgUrl | relURL }}" width="640" height="480" alt="{{ $imgAlt }}" class="w-full h-auto block transition-all duration-300 group-hover:brightness-110" loading="lazy">
+                    {{ end }}
                 </a>
             {{ end }}
         {{ end }}
     </div>
 </div>
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" />
-<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+{{ if not ($page.Scratch.Get "gallery-pro-init") }}
+{{ $page.Scratch.Set "gallery-pro-init" true }}
 <script>
     if (typeof Fancybox !== 'undefined') {
         Fancybox.bind("[data-fancybox^='gallery-']", {
@@ -37,3 +69,4 @@
         });
     }
 </script>
+{{ end }}

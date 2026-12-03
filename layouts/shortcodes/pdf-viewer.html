@@ -1,10 +1,12 @@
-<div class="pdf-container" style="width: 100%; height: 600px; margin: 2rem 0; border: 1px solid var(--color-slate-200); border-radius: 8px; overflow: hidden; background: var(--color-white, #ffffff);">
+<div class="pdf-container my-6" style="border: 1px solid var(--color-slate-200); border-radius: 8px; overflow: hidden; background: var(--color-white, #ffffff); aspect-ratio: 16 / 9; min-height: 320px; width: 100%; max-height: 600px;">
   {{ $file := .Get "url" }}
   <iframe
     src="{{ $file | relURL }}"
     width="100%"
     height="100%"
-    style="border: none;">
+    style="border: none; display: block;"
+    title="PDF document: {{ $file }}"
+    loading="lazy">
     <p> Your browser does not support PDF viewing. <a href="{{ $file | relURL }}">Download the document here.</a></p>
   </iframe>
 </div>

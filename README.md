@@ -205,6 +205,7 @@ where bespoke CSS/JS is allowed to live.
 | `pdf-viewer`      | `pdf-viewer.html`       | `url`                                                  |
 | `awg-pro-checker` | `awg-pro-checker.html`  | — (none)                                               |
 | `the-atomic-lab`  | `the-atomic-lab.html`   | — (none)                                               |
+| `project-timeline`| `project-timeline.html` | — (none)                                               |
 
 ### `{{< certificate >}}` — certificate / membership timeline item
 

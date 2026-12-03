@@ -1,0 +1,25 @@
+.awg-msg--danger {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+.awg-msg--caution {
+  background: #fff7ed;
+  color: #c2410c;
+  border: 1px solid #fdba74;
+}
+.awg-msg--warning {
+  background: #fefce8;
+  color: #713f12;
+  border: 1px solid #fde047;
+}
+.awg-msg--safe {
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #86efac;
+}
+.awg-msg--neutral {
+  background: #e2e8f0;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+}

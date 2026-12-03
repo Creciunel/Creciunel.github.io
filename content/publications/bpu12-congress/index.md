@@ -17,6 +17,7 @@ authors:
 image:
   filename: "poster_v2.jpg"
   caption: "BPU12 Poster Presentation"
+  alt_text: "BPU12 Poster Presentation"
 
 featured: true
 
