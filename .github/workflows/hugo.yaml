@@ -2,7 +2,7 @@ name: Deploy Hugo site to Pages
 
 on:
   push:
-    branches: ["hugo"] # Am pus 'hugo' pentru că ai zis că acesta e branch-ul tău principal
+    branches: ["hugo"]
   workflow_dispatch:
 
 permissions:
@@ -17,13 +17,12 @@ concurrency:
 defaults:
   run:
     shell: bash
-    working-directory: academic-cv # <--- Îi spunem să execute toate comenzile aici
 
 jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      HUGO_VERSION: 0.160.0 # <--- MODIFICĂ AICI (de la 0.153.0 la 0.160.0)
+      HUGO_VERSION: 0.160.0
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
     steps:
       - name: Checkout
@@ -32,36 +31,34 @@ jobs:
           submodules: recursive
           fetch-depth: 0
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: 'npm'
-          cache-dependency-path: 'academic-cv/package.json'
+          cache: 'pnpm'
+          cache-dependency-path: 'pnpm-lock.yaml'
 
       - name: Install Dependencies
-        working-directory: academic-cv
-        run: |
-          npm install -D tailwindcss postcss autoprefixer
-          npm install
+        run: pnpm install --no-frozen-lockfile
 
       - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v2
+        uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: '0.160.0' # <--- MODIFICĂ ȘI AICI (de la '0.153.0' la '0.160.0')
+          hugo-version: ${{ env.HUGO_VERSION }}
           extended: true
 
       - name: Build with Hugo
-        working-directory: academic-cv
-        run: |
-          npm install -g pnpm
-          pnpm install --no-frozen-lockfile
-          pnpm run build 
-          
+        env:
+          HUGO_ENVIRONMENT: production
+        run: pnpm run build
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./academic-cv/public
+          path: ./public
 
   deploy:
     environment:
