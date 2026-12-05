@@ -1,15 +1,24 @@
 ---
-title: Publications
-
+title: 'Publications'
 summary: "A curated list of my academic publications, including journal articles, conference papers, and book chapters."
+date: 2024-05-19
+type: landing
 
-cms_exclude: true
+design:
+  spacing: '5rem'
 
-# View.
-view: citation
-
-# Optional header image (relative to `static/media/` folder).
-banner:
-  caption: ''
-  image: ''
+sections:
+  - block: collection
+    content:
+      title: Academic Publications
+      text: A curated list of my academic publications, including journal articles, conference papers, and book chapters.
+      filters:
+        folders:
+          - publications
+    design:
+      view: citation
+      columns: 1
+      show_date: true
+      show_read_time: false
+      show_read_more: true
 ---

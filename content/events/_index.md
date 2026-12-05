@@ -1,15 +1,21 @@
 ---
-title: Recent & Upcoming Talks
+title: 'Talks & Events'
 summary: "A collection of my recent and upcoming talks, presentations, and lectures in the field of embedded systems and related topics."
+date: 2024-05-19
+type: landing
 
-cms_exclude: true
-#url: talk
+design:
+  spacing: '5rem'
 
-# View
-view: card
-
-# Optional cover image (relative to `assets/media/` folder).
-image:
-  caption: ''
-  filename: ''
+sections:
+  - block: collection
+    content:
+      title: Talks & Events
+      filters:
+        folders:
+          - events
+    design:
+      view: card
+      columns: 2
+      show_date: true
 ---
