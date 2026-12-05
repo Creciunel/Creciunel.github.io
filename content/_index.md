@@ -58,20 +58,11 @@ sections:
         folders:
           - publications
         featured_only: true
+      archive:
+        enable: true
     design:
       view: article-grid
       columns: 2
-  - block: collection
-    id: recent-publications
-    content:
-      title: Recent Publications
-      text: ''
-      filters:
-        folders:
-          - publications
-        exclude_featured: true
-    design:
-      view: citation
   - block: collection
     id: talks
     content:

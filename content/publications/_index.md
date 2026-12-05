@@ -12,6 +12,7 @@ sections:
     content:
       title: Academic Publications
       text: A curated list of my academic publications, including journal articles, conference papers, and book chapters.
+      count: 0
       filters:
         folders:
           - publications
